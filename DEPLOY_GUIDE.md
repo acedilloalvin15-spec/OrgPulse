@@ -1,16 +1,18 @@
-# OrgPulse: Publishing Guide (GitHub + Firebase + Vercel)
+# OrgPulse: Publishing Guide (GitHub + Firebase)
 
-Stack: GitHub stores the code, Firebase provides login and the database, Vercel hosts the website.
+Stack: GitHub stores the code, Firebase provides login and the database, and Firebase Hosting serves the website
+(Vercel also works; see the optional note in step 3).
 OrgPulse is built on Firebase, so use Firebase (not Supabase). Supabase would require rewriting the data layer.
 
 ## 0. Files in your project folder
 
-    index.html      the app (the only page)
+    index.html      the landing page (what visitors see first)
+    app.html        the OrgPulse portal (login and the app)
     sw.js           offline support (service worker)
     manifest.json   install-to-home-screen settings
     icon.svg        app icon
-    vercel.json     cache rules so updates reach phones
-    firebase.json   tells Firebase where the rules are
+    firebase.json   tells Firebase where the rules are and sets the cache rules for Firebase Hosting
+    vercel.json     (only if you host on Vercel instead) cache rules so updates reach phones
     firestore.rules security rules for the database
     .gitignore      files Git should ignore
 
@@ -23,7 +25,7 @@ OrgPulse is built on Firebase, so use Firebase (not Supabase). Supabase would re
    the location closest to your users.
 4. Web config: open Project settings (gear icon) > Your apps > Add app > Web (</>).
    Register the app and copy the firebaseConfig object.
-5. In index.html, replace this line:
+5. In app.html, replace this line:
 
        const FIREBASE_WEB_CONFIG = null;
 
@@ -49,7 +51,8 @@ OrgPulse is built on Firebase, so use Firebase (not Supabase). Supabase would re
 
    In the access document, add:
    - officerUids (array): paste every officer's UID as a string
-   - presidentUid (string): the President's UID
+   - presidentUids (array): the UID of every President (up to 4). Also list each President in officerUids.
+   - adminUids (array): the UID of every web admin. Admins have full access (officer and President powers), so they do not need to be in officerUids or presidentUids.
 
    Only UIDs listed here get officer and President powers in the database.
    Keep this list short and up to date.
@@ -85,21 +88,27 @@ OrgPulse is built on Firebase, so use Firebase (not Supabase). Supabase would re
 
 3. Never commit secret keys, service-account files, or .env files. The .gitignore already excludes .env.
 
-## 3. Vercel
+## 3. Firebase Hosting (what the live app uses)
 
-1. Go to vercel.com and sign up with GitHub.
-2. Click Add New > Project, then import the orgpulse repository.
-3. Framework Preset: Other. Leave the build command and output directory empty. Click Deploy.
-4. Vercel gives you a link such as https://orgpulse.vercel.app.
-5. In Firebase, go to Authentication > Settings > Authorized domains and add your Vercel domain.
-   Without this, sign-in can fail.
-6. Open the link on a phone and test. Then use "Add to Home screen" to install it.
+1. Install the tools once: `npm install -g firebase-tools`, then `firebase login`.
+2. In the project folder run `firebase use --add` and pick your project.
+3. Run `firebase deploy --only hosting,firestore:rules`. Your site appears at https://YOUR-PROJECT.web.app.
+4. In Firebase, go to Authentication > Settings > Authorized domains. The `.web.app` and `.firebaseapp.com`
+   domains are added automatically; add any custom domain you connect. Without this, sign-in can fail.
+5. Open the link on a phone and test. Then use "Add to Home screen" to install it.
+
+Optional: Vercel instead of Firebase Hosting. Sign up at vercel.com with GitHub, import the repository,
+set Framework Preset to Other, leave build command and output directory empty, deploy, then add the Vercel
+domain to Firebase Authorized domains. Keep a `vercel.json` with no-cache headers for `app.html`, `index.html` and `sw.js`.
 
 ## 4. Updating the app later
 
-1. Edit the files on GitHub (or push from your computer). Vercel redeploys automatically.
+1. Edit the files on GitHub (or on your computer), then run `firebase deploy --only hosting` (or push, if Vercel is connected).
 2. Change the cache name in sw.js (for example, orgpulse-v2 to orgpulse-v3) every time you ship a change,
    so phones pick up the new version.
+   Also change `APP_BUILD` in app.html (search for it) to the same number, so Settings shows the right version.
+3. Whenever `firestore.rules` changes, publish it too (`firebase deploy --only firestore:rules`). Admin features such as
+   posting announcements fail with a "not saved" message if the published rules are older than the file.
 
 ## 5. Final checklist before sharing the link
 
@@ -110,15 +119,24 @@ OrgPulse is built on Firebase, so use Firebase (not Supabase). Supabase would re
 - [ ] A direct message appears on the other person's phone
 - [ ] Turn on airplane mode: the app opens, and a message sends after you reconnect
 - [ ] Theme toggle works in Settings
-- [ ] The Firebase authorized domain includes your Vercel domain
+- [ ] The Firebase authorized domain includes your live domain
+- [ ] An admin (UID in adminUids) can post an announcement, add a member and edit a member
+- [ ] Add Member and Edit Member: choosing Member hides Committee and Local Role Label; choosing an executive position shows them
+- [ ] Open a popup and the login screen with the keyboard up: the fields and buttons stay visible
 - [ ] The rules are published, and Rules Playground shows allowed and denied cases as expected
-- [ ] The access document has the correct officerUids and presidentUid
+- [ ] The access document has the correct officerUids, presidentUids and adminUids
 
 ## 6. Known limits
 
 - Officer powers in the database come only from the access list in step 1.7. The role shown in the app
   does not grant database power, so someone who forges a role in the app still can't change the database.
-- Check-ins are writable by any signed-in user. Tighten this later with per-member accounts.
+- Check-ins (attendance) are recorded by officers and admins only. Members cannot write them.
+- Admins (adminUids) have full access: officer and President powers, and they are not blocked when their login is not yet linked to a member record.
 - Admin sign-up uses an invite code stored in the database. Keep it empty and promote officers from the
   roster, or set it only for the first sign-up and then clear it.
 - The rules were written carefully but not run in the Firebase emulator. Test them before launch.
+- Profile photos are resized in the browser to 160 x 160 pixels and saved as small text inside each member's
+  record (no Firebase Storage needed). Each photo adds roughly 6 to 10 KB to the roster that every login reads,
+  so very large organizations may want to move photos to Firebase Storage later.
+- Delete the old `index.html` (the app) from GitHub and upload the new files. The app now lives at `app.html`,
+  and the landing page is `index.html`. The installed phone app opens `app.html` directly.

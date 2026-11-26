@@ -2,7 +2,7 @@
   "name": "OrgPulse: Attendance, Duty & Announcements",
   "short_name": "OrgPulse",
   "description": "Organization attendance, fair duty rotation, announcements and messaging.",
-  "start_url": "./index.html",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -34,5 +34,15 @@
       "purpose": "any"
     }
   ],
-  "id": "./"
+  "id": "./",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "prefer_related_applications": false,
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "lang": "en"
 }

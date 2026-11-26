@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Terms of Service | OrgPulse</title>
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    try { var t = localStorage.getItem("orgpulse-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+  <style>
+    :root { color-scheme: dark; --bg:#000; --tile:#1C1C1E; --text:#F2F2F2; --text-2:#AEAEB2; --cyan:#38BDF8; --font:"Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { color-scheme: light; --bg:#F2F2F7; --tile:#FFF; --text:#111; --text-2:#4B4B52; --cyan:#0369A1; } }
+    :root[data-theme="light"] { color-scheme: light; --bg:#F2F2F7; --tile:#FFF; --text:#111; --text-2:#4B4B52; --cyan:#0369A1; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font: 500 14px/1.65 var(--font); -webkit-text-size-adjust: 100%; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    a { color: var(--cyan); }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 24px 18px 56px; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 0.95rem; color: var(--text); text-decoration: none; }
+    .brand svg { width: 30px; height: 30px; }
+    .back { font-weight: 700; font-size: 0.85rem; text-decoration: none; }
+    h1 { font-weight: 900; font-size: clamp(1.5rem, 1.1rem + 2vw, 2.1rem); letter-spacing: -0.02em; line-height: 1.15; }
+    .updated { color: var(--text-2); font-size: 0.8rem; margin: 6px 0 24px; }
+    h2 { font-weight: 800; font-size: 1.05rem; margin: 26px 0 6px; }
+    p, li { color: var(--text-2); }
+    ul { padding-left: 20px; margin-top: 6px; }
+    li { margin-bottom: 4px; }
+    .card { background: var(--tile); border-radius: 26px; padding: 24px 22px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px; font-weight: 700; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="./" aria-label="OrgPulse home">
+        <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#000"/><rect x="24" y="24" width="464" height="464" rx="92" fill="#1C1C1E"/><path d="M120 290 L200 290 L238 200 L300 360 L340 260 L392 260" fill="none" stroke="#38BDF8" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        OrgPulse
+      </a>
+      <a class="back" href="./">Back to home</a>
+    </div>
+    <div class="card">
+      <h1>Terms of Service</h1>
+      <p class="updated">Last updated: November 20, 2026</p>
+      <p>By creating an account or using OrgPulse, you agree to these terms. If you do not agree, please do not use the app.</p>
+
+      <h2>Your account</h2>
+      <ul>
+        <li>Give accurate information and keep your password private.</li>
+        <li>You are responsible for activity under your account.</li>
+        <li>Officer and President powers are given only by your organization's access list.</li>
+      </ul>
+
+      <h2>Using OrgPulse respectfully</h2>
+      <ul>
+        <li>Do not post anything abusive, harassing, hateful, or illegal.</li>
+        <li>Do not check in for someone else, forge records, or try to get powers you were not given.</li>
+        <li>Do not try to break, overload, or get around the security of the app.</li>
+      </ul>
+
+      <h2>Content and moderation</h2>
+      <p>You own what you post, and you allow the app to store and show it to the people it is meant for. Members can report comments, and officers may remove content that breaks these terms.</p>
+
+      <h2>Attendance, duties and sanctions</h2>
+      <p>Attendance rules, duty rotation, and sanctions are set by your organization's officers, not by OrgPulse. Questions or appeals about them should go to your officers through the app.</p>
+
+      <h2>Availability</h2>
+      <p>OrgPulse is provided as is. We try to keep it working, including offline, but we cannot promise it will always be available or free of errors.</p>
+
+      <h2>Ending access</h2>
+      <p>Access may be removed for people who break these terms or who leave the organization.</p>
+
+      <h2>Changes and contact</h2>
+      <p>We may update these terms, and the date above will change with them. Continuing to use the app means you accept the new version. Questions can be sent to <a href="mailto:alvinacedillo9@gmail.com">alvinacedillo9@gmail.com</a>.</p>
+
+      <div class="links"><a href="privacy.html">Privacy Policy</a><a href="./">Home</a></div>
+    </div>
+  </div>
+</body>
+</html>
